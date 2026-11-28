@@ -7,7 +7,7 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 import allure
 import pytest
 from playwright.sync_api import Browser, Page
@@ -17,6 +17,10 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from config.urls import AppURLs, resolve_urls
+from pages.dashboard_page import DashboardPage
+from pages.login_page import LoginPage
+from pages.lumpsum_config_page import LumpsumConfigPage
+from pages.payment_page import PaymentPage
 from utils.allure_helper import (
     attach_file_to_allure,
     attach_text_to_allure,
@@ -282,3 +286,38 @@ def app_page(
             details=details,
         )
         MediaManager.clear_context()
+
+
+@pytest.fixture
+def lumpsum_config_page(app_page: Page, urls: AppURLs, case: Dict[str, Any]) -> LumpsumConfigPage:
+    """Authenticate, navigate via Dashboard -> Transact -> Lumpsum, and ready DIY config page."""
+    inputs = case["inputs"]
+    login_page = LoginPage(app_page)
+    dashboard_page = DashboardPage(app_page)
+    lumpsum_page = LumpsumConfigPage(app_page)
+
+    login_page.open(urls.login_url)
+    login_page.login(str(inputs["pan"]), str(inputs["otp"]))
+
+    dashboard_page.initiate_lumpsum_journey()
+
+    scheme_slug = str(inputs.get("scheme_slug", "AEF"))
+    scheme_code = str(inputs.get("scheme_code", "51Z"))
+    lumpsum_page.ensure_on_scheme_page(urls.lumpsum_config_url(scheme_slug, scheme_code), scheme_code)
+    lumpsum_page.select_lumpsum_tab()
+    return lumpsum_page
+
+
+@pytest.fixture
+def payment_page(lumpsum_config_page: LumpsumConfigPage, case: Dict[str, Any]) -> PaymentPage:
+    """Complete Lumpsum Config + confirmation OTP to arrive on the /payment preview page."""
+    inputs = case["inputs"]
+    lumpsum_config_page.configure_and_submit(
+        amount=str(inputs["amount"]),
+        folio_number=str(inputs.get("folio_number", "")),
+        otp=str(inputs.get("confirm_otp") or inputs["otp"]),
+    )
+
+    page_obj = PaymentPage(lumpsum_config_page.page)
+    page_obj.expect_on_payment_page()
+    return page_obj

@@ -47,6 +47,11 @@ class LumpsumConfigPage(BasePage):
         expect(self.amount_input).to_be_attached(timeout=15000)
         self.fill(self.amount_input, str(amount), step_name="entered_investment_amount", sequential=True, delay_ms=40)
 
+    def get_amount_value(self) -> str:
+        """Return the current raw value inside the investment amount field."""
+        expect(self.amount_input).to_be_attached(timeout=10000)
+        return self.amount_input.input_value()
+
     def select_folio(self, folio_number: str) -> None:
         """Select the target folio number from the folio picker."""
         target = str(folio_number).strip()
@@ -105,12 +110,16 @@ class LumpsumConfigPage(BasePage):
         if expect_payment_redirect:
             expect(self.page).to_have_url(re.compile(r"/payment", re.I), timeout=25000)
 
-    def configure_and_submit(self, amount: str, folio_number: str, otp: str) -> None:
-        """Complete full Lumpsum configuration and OTP confirmation."""
+    def apply_inputs(self, amount: str, folio_number: str = "", accept_terms: bool = True) -> None:
+        """Select Lumpsum tab, enter amount, choose folio, and set terms consent."""
         self.select_lumpsum_tab()
         self.enter_investment_amount(amount)
         self.select_folio(folio_number)
-        self.set_terms(True)
+        self.set_terms(accept_terms)
+
+    def configure_and_submit(self, amount: str, folio_number: str, otp: str) -> None:
+        """Complete full Lumpsum configuration and OTP confirmation."""
+        self.apply_inputs(amount=amount, folio_number=folio_number, accept_terms=True)
         self.click_start_investing(wait_until_enabled=True)
         self.enter_confirmation_otp(otp, expect_payment_redirect=True)
 
@@ -137,3 +146,27 @@ class LumpsumConfigPage(BasePage):
         """Assert invalid confirmation OTP blocks navigation to /payment."""
         expect(self.page).not_to_have_url(re.compile(r"/payment", re.I), timeout=4000)
         self.capture("otp_blocked_payment_assert")
+
+    def expect_lumpsum_tab_selected(self) -> None:
+        """Assert the Lumpsum radio tab is active."""
+        expect(self.lumpsum_tab).to_have_attribute("aria-checked", "true", timeout=5000)
+        self.capture("lumpsum_tab_selected_assert")
+
+    def expect_folio_displayed(self, folio_number: str) -> None:
+        """Assert the selected folio number is displayed on the folio selector or page."""
+        target = str(folio_number).strip()
+        if not target or target == "-":
+            return
+        # Match folio_toggle_btn only when it contains the folio text, else fall back to page text
+        folio_loc = self.folio_toggle_btn.filter(has_text=target).or_(self.page.get_by_text(target)).first
+        expect(folio_loc).to_be_visible(timeout=8000)
+        self.capture(f"folio_displayed_{target}")
+
+    def expect_amount_sanitized_or_rejected(self, forbidden_chars: str = "") -> None:
+        """Assert disallowed characters are stripped or Start Investing stays blocked."""
+        current = self.get_amount_value()
+        has_forbidden = any(ch in current for ch in str(forbidden_chars)) if forbidden_chars else False
+        if not has_forbidden and (not current or self.start_investing_btn.is_disabled()):
+            self.capture("amount_sanitized_assert")
+            return
+        self.expect_start_investing_disabled_or_warning()

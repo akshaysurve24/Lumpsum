@@ -1,0 +1,349 @@
+[
+  {
+    "tc_id": "TC_LCFG_POS_001",
+    "category": "positive",
+    "tags": ["smoke", "lumpsum"],
+    "test_name": "Valid amount, default folio, and terms consent enable Start Investing on DIY config page",
+    "action": "valid_config_ready",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "lumpsum_tab_selected": true,
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_POS_002",
+    "category": "positive",
+    "tags": ["lumpsum"],
+    "test_name": "Switching folio to 1049282371 with valid amount enables Start Investing",
+    "action": "folio_switch_ready",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "5000",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "folio_displayed": "1049282371",
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_POS_003",
+    "category": "positive",
+    "tags": ["smoke", "lumpsum"],
+    "test_name": "Valid Lumpsum configuration and confirmation OTP redirect to Payment page",
+    "action": "valid_config_submit_to_payment",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_001",
+    "category": "negative",
+    "tags": ["smoke", "lumpsum"],
+    "test_name": "Zero amount (0) is rejected on Lumpsum DIY config page",
+    "action": "zero_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "0",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_002",
+    "category": "negative",
+    "tags": ["lumpsum"],
+    "test_name": "Empty investment amount keeps Start Investing button disabled",
+    "action": "empty_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_003",
+    "category": "negative",
+    "tags": ["lumpsum"],
+    "test_name": "Alphabetic amount input (abc) is stripped or blocks Start Investing",
+    "action": "non_numeric_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "abc",
+      "forbidden_chars": "abc",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "rejected_or_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_004",
+    "category": "negative",
+    "tags": ["lumpsum"],
+    "test_name": "Negative sign in amount (-1000) is stripped or rejected",
+    "action": "negative_sign_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "-1000",
+      "forbidden_chars": "-",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "rejected_or_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_005",
+    "category": "negative",
+    "tags": ["smoke", "lumpsum"],
+    "test_name": "Below minimum amount (500) is rejected on Lumpsum DIY config page",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "500",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_006",
+    "category": "negative",
+    "tags": ["lumpsum"],
+    "test_name": "Valid amount without terms consent keeps Start Investing disabled",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_007",
+    "category": "negative",
+    "tags": ["lumpsum"],
+    "test_name": "Incomplete 3-digit confirmation OTP (123) blocks redirect to /payment",
+    "action": "incomplete_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "123",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_NEG_008",
+    "category": "negative",
+    "tags": ["lumpsum"],
+    "test_name": "Invalid 4-digit confirmation OTP (0000) blocks redirect to /payment",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_BND_001",
+    "category": "boundary",
+    "tags": ["lumpsum"],
+    "test_name": "Just below minimum boundary (999) is rejected on Lumpsum DIY config page",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_BND_002",
+    "category": "boundary",
+    "tags": ["smoke", "lumpsum"],
+    "test_name": "Exact minimum threshold (1000) enables Start Investing",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_BND_003",
+    "category": "boundary",
+    "tags": ["lumpsum"],
+    "test_name": "Just above minimum boundary (1001) enables Start Investing",
+    "action": "above_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1001",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_BND_004",
+    "category": "boundary",
+    "tags": ["lumpsum"],
+    "test_name": "Leading-zero minimum amount (01000) normalizes and enables Start Investing",
+    "action": "leading_zero_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "01000",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_BND_005",
+    "category": "boundary",
+    "tags": ["lumpsum"],
+    "test_name": "High investment boundary (100000) enables Start Investing for folio 1049282369",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LCFG_BND_006",
+    "category": "boundary",
+    "tags": ["lumpsum"],
+    "test_name": "High investment boundary (100000) enables Start Investing after folio switch (1049282371)",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  }
+]
