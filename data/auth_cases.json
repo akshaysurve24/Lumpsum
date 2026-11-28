@@ -1,0 +1,158 @@
+[
+  {
+    "tc_id": "TC_AUTH_POS_001",
+    "category": "positive",
+    "tags": ["smoke", "auth"],
+    "test_name": "Valid PAN, terms consent, and 4-digit OTP login redirect",
+    "action": "valid_login",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_NEG_001",
+    "category": "negative",
+    "tags": ["smoke", "auth"],
+    "test_name": "Short 9-character PAN keeps Continue button disabled",
+    "action": "short_pan",
+    "inputs": {
+      "pan": "EYZPS3598",
+      "accept_terms": true
+    },
+    "expected": {
+      "continue_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_NEG_002",
+    "category": "negative",
+    "tags": ["auth"],
+    "test_name": "Empty PAN with terms checked keeps Continue button disabled",
+    "action": "empty_pan",
+    "inputs": {
+      "pan": "",
+      "accept_terms": true
+    },
+    "expected": {
+      "continue_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_NEG_003",
+    "category": "negative",
+    "tags": ["auth"],
+    "test_name": "Special character in PAN is stripped or blocks Continue button",
+    "action": "special_chars_pan",
+    "inputs": {
+      "pan": "EYZP$3598J",
+      "forbidden_char": "$",
+      "accept_terms": true
+    },
+    "expected": {
+      "rejected_or_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_NEG_004",
+    "category": "negative",
+    "tags": ["auth"],
+    "test_name": "Valid PAN without terms consent keeps Continue button disabled",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "accept_terms": false
+    },
+    "expected": {
+      "continue_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_NEG_005",
+    "category": "negative",
+    "tags": ["auth"],
+    "test_name": "Incomplete 3-digit OTP prevents dashboard navigation",
+    "action": "incomplete_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "accept_terms": true,
+      "otp": "123"
+    },
+    "expected": {
+      "remains_on_login": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_NEG_006",
+    "category": "negative",
+    "tags": ["auth"],
+    "test_name": "Invalid 4-digit OTP (0000) is rejected and keeps user off dashboard",
+    "action": "invalid_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "accept_terms": true,
+      "otp": "0000"
+    },
+    "expected": {
+      "remains_on_login": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_BND_001",
+    "category": "boundary",
+    "tags": ["smoke", "auth"],
+    "test_name": "Lowercase PAN auto-normalizes to uppercase and enables Continue",
+    "action": "lowercase_pan",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "accept_terms": true
+    },
+    "expected": {
+      "normalized_pan": "EYZPS3598J",
+      "continue_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_BND_002",
+    "category": "boundary",
+    "tags": ["auth"],
+    "test_name": "Over-length PAN input truncates strictly to 10 characters",
+    "action": "pan_max_length_truncation",
+    "inputs": {
+      "pan": "EYZPS3598JEXTRA",
+      "accept_terms": true
+    },
+    "expected": {
+      "max_length": 10
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_AUTH_BND_003",
+    "category": "boundary",
+    "tags": ["auth"],
+    "test_name": "Exact 10-character uppercase PAN enables Continue when terms accepted",
+    "action": "exact_pan_length",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_terms": true
+    },
+    "expected": {
+      "expected_length": 10,
+      "continue_enabled": true
+    },
+    "enabled": true
+  }
+]

@@ -1,0 +1,1879 @@
+[
+  {
+    "tc_id": "TC_LUMP_POS_001_1049282369",
+    "category": "positive",
+    "tags": [
+      "smoke",
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282369 (Resident Individual - saving)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "tax_code": "1",
+      "tax_status": "Resident Individual",
+      "account_type": "saving",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_002_1049282371",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282371 (Resident Individual - current)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "5000",
+      "folio_number": "1049282371",
+      "tax_code": "1",
+      "tax_status": "Resident Individual",
+      "account_type": "current",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_003_1049282372",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282372 (NRI/NRO - NRO)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "6000",
+      "folio_number": "1049282372",
+      "tax_code": "11",
+      "tax_status": "NRI/NRO",
+      "account_type": "NRO",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_004_1049282373",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282373 (NRI/NRE - NRE)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "6500",
+      "folio_number": "1049282373",
+      "tax_code": "21",
+      "tax_status": "NRI/NRE",
+      "account_type": "NRE",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_005_1049282375",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282375 (PIO - NRO)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "7000",
+      "folio_number": "1049282375",
+      "tax_code": "76",
+      "tax_status": "PIO",
+      "account_type": "NRO",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_006_1049282374",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282374 (PIO - NRE)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "7500",
+      "folio_number": "1049282374",
+      "tax_code": "70",
+      "tax_status": "PIO",
+      "account_type": "NRE",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_007_1049282376",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282376 (Resident Minor Under Guardian - saving a/c guardian)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8000",
+      "folio_number": "1049282376",
+      "tax_code": "2",
+      "tax_status": "Resident Minor Under Guardian",
+      "account_type": "saving a/c guardian",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_008_1049282379",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282379 (Sole Proprietorship - current)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "9000",
+      "folio_number": "1049282379",
+      "tax_code": "13",
+      "tax_status": "Sole Proprietorship",
+      "account_type": "current",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_009_1049282377",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282377 (Sole Proprietorship - savings)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "9500",
+      "folio_number": "1049282377",
+      "tax_code": "13",
+      "tax_status": "Sole Proprietorship",
+      "account_type": "savings",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_010_1049282380",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282380 (NRI-NRE Minor Under Guardian - NRE)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "10000",
+      "folio_number": "1049282380",
+      "tax_code": "27",
+      "tax_status": "NRI-NRE Minor Under Guardian",
+      "account_type": "NRE",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_011_1049282382",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282382 (NRI-NRO Minor Under Guardian - NRO)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "11000",
+      "folio_number": "1049282382",
+      "tax_code": "28",
+      "tax_status": "NRI-NRO Minor Under Guardian",
+      "account_type": "NRO",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_000_ZERO_AMOUNT",
+    "category": "negative",
+    "tags": [
+      "smoke",
+      "lumpsum"
+    ],
+    "test_name": "Zero investment amount (0) rejected on Lumpsum config",
+    "action": "zero_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "0",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_000_SIMULATOR_FAILURE",
+    "category": "negative",
+    "tags": [
+      "payment",
+      "e2e"
+    ],
+    "test_name": "Payment callback simulator Failure outcome blocks order success page",
+    "action": "e2e_simulator_failure",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "bank_name": "HDFC Bank Ltd",
+      "simulator_status": "Failure"
+    },
+    "expected": {
+      "url_not_contains": "/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_001_BELOW_MIN_1049282369",
+    "category": "negative",
+    "tags": [
+      "smoke",
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282369 (Resident Individual)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_001_MISSING_TERMS_1049282369",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282369",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_001_INVALID_OTP_1049282369",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282369",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_002_BELOW_MIN_1049282371",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282371 (Resident Individual)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_002_MISSING_TERMS_1049282371",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282371",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282371",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_002_INVALID_OTP_1049282371",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282371",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_003_BELOW_MIN_1049282372",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282372 (NRI/NRO)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282372",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_003_MISSING_TERMS_1049282372",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282372",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282372",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_003_INVALID_OTP_1049282372",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282372",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282372",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_004_BELOW_MIN_1049282373",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282373 (NRI/NRE)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282373",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_004_MISSING_TERMS_1049282373",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282373",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282373",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_004_INVALID_OTP_1049282373",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282373",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282373",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_005_BELOW_MIN_1049282375",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282375 (PIO)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282375",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_005_MISSING_TERMS_1049282375",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282375",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282375",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_005_INVALID_OTP_1049282375",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282375",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282375",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_006_BELOW_MIN_1049282374",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282374 (PIO)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282374",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_006_MISSING_TERMS_1049282374",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282374",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282374",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_006_INVALID_OTP_1049282374",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282374",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282374",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_007_BELOW_MIN_1049282376",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282376 (Resident Minor Under Guardian)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282376",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_007_MISSING_TERMS_1049282376",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282376",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282376",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_007_INVALID_OTP_1049282376",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282376",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282376",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_008_BELOW_MIN_1049282379",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282379 (Sole Proprietorship)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282379",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_008_MISSING_TERMS_1049282379",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282379",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282379",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_008_INVALID_OTP_1049282379",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282379",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282379",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_009_BELOW_MIN_1049282377",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282377 (Sole Proprietorship)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282377",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_009_MISSING_TERMS_1049282377",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282377",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282377",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_009_INVALID_OTP_1049282377",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282377",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282377",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_010_BELOW_MIN_1049282380",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282380 (NRI-NRE Minor Under Guardian)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282380",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_010_MISSING_TERMS_1049282380",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282380",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282380",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_010_INVALID_OTP_1049282380",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282380",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282380",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_011_BELOW_MIN_1049282382",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Below minimum amount (999) rejected for folio 1049282382 (NRI-NRO Minor Under Guardian)",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282382",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_011_MISSING_TERMS_1049282382",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Start Investing stays disabled without terms consent for folio 1049282382",
+    "action": "missing_terms",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282382",
+      "accept_terms": false
+    },
+    "expected": {
+      "start_investing_disabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_NEG_011_INVALID_OTP_1049282382",
+    "category": "negative",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Invalid confirmation OTP (0000) blocks payment redirect for folio 1049282382",
+    "action": "invalid_confirm_otp",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "confirm_otp": "0000",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282382",
+      "accept_terms": true
+    },
+    "expected": {
+      "url_not_contains": "/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_001_EXACT_MIN_1049282369",
+    "category": "boundary",
+    "tags": [
+      "smoke",
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282369 (Resident Individual)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_001_BELOW_MIN_EDGE_1049282369",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282369",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_001_HIGH_INVEST_1049282369",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282369",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282369",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_002_EXACT_MIN_1049282371",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282371 (Resident Individual)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_002_BELOW_MIN_EDGE_1049282371",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282371",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_002_HIGH_INVEST_1049282371",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282371",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282371",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_003_EXACT_MIN_1049282372",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282372 (NRI/NRO)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282372",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_003_BELOW_MIN_EDGE_1049282372",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282372",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282372",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_003_HIGH_INVEST_1049282372",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282372",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282372",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_004_EXACT_MIN_1049282373",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282373 (NRI/NRE)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282373",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_004_BELOW_MIN_EDGE_1049282373",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282373",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282373",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_004_HIGH_INVEST_1049282373",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282373",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282373",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_005_EXACT_MIN_1049282375",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282375 (PIO)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282375",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_005_BELOW_MIN_EDGE_1049282375",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282375",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282375",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_005_HIGH_INVEST_1049282375",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282375",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282375",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_006_EXACT_MIN_1049282374",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282374 (PIO)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282374",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_006_BELOW_MIN_EDGE_1049282374",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282374",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282374",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_006_HIGH_INVEST_1049282374",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282374",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282374",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_007_EXACT_MIN_1049282376",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282376 (Resident Minor Under Guardian)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282376",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_007_BELOW_MIN_EDGE_1049282376",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282376",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282376",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_007_HIGH_INVEST_1049282376",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282376",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282376",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_008_EXACT_MIN_1049282379",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282379 (Sole Proprietorship)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282379",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_008_BELOW_MIN_EDGE_1049282379",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282379",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282379",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_008_HIGH_INVEST_1049282379",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282379",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282379",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_009_EXACT_MIN_1049282377",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282377 (Sole Proprietorship)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282377",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_009_BELOW_MIN_EDGE_1049282377",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282377",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282377",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_009_HIGH_INVEST_1049282377",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282377",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282377",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_010_EXACT_MIN_1049282380",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282380 (NRI-NRE Minor Under Guardian)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282380",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_010_BELOW_MIN_EDGE_1049282380",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282380",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282380",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_010_HIGH_INVEST_1049282380",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282380",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282380",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_011_EXACT_MIN_1049282382",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact minimum threshold (1000) accepted for folio 1049282382 (NRI-NRO Minor Under Guardian)",
+    "action": "exact_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "1000",
+      "folio_number": "1049282382",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_011_BELOW_MIN_EDGE_1049282382",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "Exact lower boundary rejection (999) for folio 1049282382",
+    "action": "below_min_amount",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "999",
+      "folio_number": "1049282382",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_disabled_or_warning": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_BND_011_HIGH_INVEST_1049282382",
+    "category": "boundary",
+    "tags": [
+      "lumpsum"
+    ],
+    "test_name": "High investment boundary (100000) accepted for folio 1049282382",
+    "action": "high_investment_boundary",
+    "inputs": {
+      "pan": "eyzps3598j",
+      "otp": "1234",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "100000",
+      "folio_number": "1049282382",
+      "accept_terms": true
+    },
+    "expected": {
+      "start_investing_enabled": true
+    },
+    "enabled": true
+  }
+]

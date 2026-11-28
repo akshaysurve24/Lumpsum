@@ -1,0 +1,9 @@
+playwright>=1.45.0
+pytest>=8.0.0
+pytest-playwright>=0.5.0
+pytest-xdist>=3.5.0
+pytest-rerunfailures>=14.0
+pytest-timeout>=2.3.0
+allure-pytest>=2.13.5
+python-dotenv>=1.0.1
+Faker>=24.0.0

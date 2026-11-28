@@ -1,0 +1,71 @@
+# ==============================================================================
+# Playwright + Pytest Master Automation Framework - CLI Command Reference
+# ==============================================================================
+
+# 1. Environment & Dependency Setup
+# ------------------------------------------------------------------------------
+cd d:\PW_Scripts\New_portal\Lumpsum\lumpsum_automation
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r config/requirements.txt
+playwright install chromium
+
+# Optional: Install Allure CLI globally (if Node/Scoop available) for official Allure UI;
+# Note: Framework also compiles reports/allure-report/index.html automatically without CLI.
+# npm install -g allure-commandline
+
+# 2. Run Visual Slow-Motion Scripts (uses config/.env + dynamic data_generator)
+# ------------------------------------------------------------------------------
+# Runs maximized headed browser with SLOW_MO from config/.env (NO screen recording):
+python scripts/debug_lumpsum_journey.py
+python scripts/debug_lumpsum_journey.py --env UAT
+
+# Runs visual flow with dynamically generated investment amount + .env auth/folio:
+python scripts/debug_lumpsum_dynamic_flow.py
+python scripts/debug_lumpsum_dynamic_flow.py --min-amount 5000 --max-amount 15000
+
+# 3. Run Parallel JSON-Driven Tests (tests/ uses static data/*.json ONLY)
+# ------------------------------------------------------------------------------
+# Full suite in parallel across CPU cores with global timeout retries:
+python -m pytest tests/DDjason_jounrey.py tests/DDjason_auth.py -n auto --reruns 2 --env=UAT
+
+# Run only Lumpsum Journey JSON suite in parallel:
+python -m pytest tests/DDjason_jounrey.py -n auto --reruns 2 --env=UAT
+
+# Run only Authentication JSON suite in parallel:
+python -m pytest tests/DDjason_auth.py -n auto --reruns 2 --env=UAT
+
+# Filter by category or marker:
+python -m pytest -m smoke -n auto --env=UAT
+python -m pytest -m positive -n auto --env=UAT
+python -m pytest -m negative -n auto --env=UAT
+python -m pytest -m boundary -n auto --env=UAT
+
+# Run single test case visually (headed + slowmo) for quick debugging:
+python -m pytest tests/DDjason_jounrey.py -k TC_LUMP_POS_001 --headed --slowmo 500 --reruns 0
+
+# Run against PROD environment (read-only / auth checks recommended):
+python -m pytest tests/DDjason_auth.py -m "negative or boundary" -n auto --env=PROD
+
+# 4. Inspect Reports, Traces & Logs
+# ------------------------------------------------------------------------------
+# Open auto-generated Allure HTML report:
+#   reports/allure-report/index.html
+# If Allure CLI is installed, serve live results with:
+allure serve reports/allure-results
+
+# Inspect Playwright trace .zip files (captured on PASS, FAIL, ERROR, TIMEOUT):
+playwright show-trace traces/tests/<trace_file>.zip
+playwright show-trace traces/scripts/<YYYY-MM-DD>/<trace_file>.zip
+
+# Inspect logs (previous runs rotate automatically into logs/history/):
+#   logs/execution_<timestamp>.log
+#   logs/api_<YYYY-MM-DD>.log
+
+# 5. Architect Recommendations for Stability & CI/CD
+# ------------------------------------------------------------------------------
+# - Keep sensitive credentials exclusively in config/.env (gitignored) for scripts/.
+# - Keep tests/ 100% deterministic with static JSON data in data/*.json (no Faker/env test inputs).
+# - For multi-worker CI runs (-n auto), use separate test folios/accounts per worker when
+#   testing stateful transactions that mutate backend balances.
+# - Always use --reruns 2 for transient SPA network hiccups while inspecting traces/ on failures.

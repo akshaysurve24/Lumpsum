@@ -1,0 +1,39 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Secrets (never commit real credentials)
+config/.env
+.env
+*.env
+!config/.env.example
+
+# Pytest & Tool Caches
+.pytest_cache/
+.allure/
+.coverage
+htmlcov/
+
+# Generated Runtime Outputs
+logs/*.log
+logs/history/*.log
+reports/
+screenshots/
+traces/
+test-results/
+playwright-report/
+
+# OS & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
