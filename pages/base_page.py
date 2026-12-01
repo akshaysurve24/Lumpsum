@@ -76,7 +76,7 @@ class BasePage:
         value: str,
         step_name: Optional[str] = None,
         sequential: bool = False,
-        delay_ms: int = 40,
+        delay_ms: int = 10,
         timeout: int = 15000,
     ) -> None:
         """Fill an input reliably, supporting Tailwind opacity-0 inputs and reactive listeners."""
