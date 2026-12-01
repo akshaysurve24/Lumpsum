@@ -1,6 +1,6 @@
 [
   {
-    "tc_id": "TC_LUMP_POS_001_1049282369",
+    "tc_id": "TC_LUMP_POS_001_1049282443",
     "category": "positive",
     "tags": [
       "smoke",
@@ -8,53 +8,17 @@
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282369 (Resident Individual - saving)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282443 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
-      "otp": "1234",
-      "confirm_otp": "1234",
-      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
-      "scheme_slug": "AEF",
-      "scheme_code": "51Z",
-      "amount": "8500",
-      "folio_number": "1049282369",
-      "tax_code": "1",
-      "tax_status": "Resident Individual",
-      "account_type": "saving",
-      "payment_mode": "Netbanking",
-      "bank_name": "HDFC Bank Ltd",
-      "submit_payment": true,
-      "simulator_status": "Success"
-    },
-    "expected": {
-      "url_not_contains": "/login",
-      "order_status": "Success"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_LUMP_POS_002_1049282371",
-    "category": "positive",
-    "tags": [
-      "e2e",
-      "lumpsum",
-      "payment"
-    ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282371 (Resident Individual - current)",
-    "action": "e2e_lumpsum_success",
-    "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "5000",
-      "folio_number": "1049282371",
-      "tax_code": "1",
-      "tax_status": "Resident Individual",
-      "account_type": "current",
+      "folio_number": "1049282443",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -67,27 +31,54 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_003_1049282372",
+    "tc_id": "TC_LUMP_POS_002_1049282445",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282372 (NRI/NRO - NRO)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282445 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "5500",
+      "folio_number": "1049282445",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_003_1049282444",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282444 (PAN CSOPS7181Q)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "6000",
-      "folio_number": "1049282372",
-      "tax_code": "11",
-      "tax_status": "NRI/NRO",
-      "account_type": "NRO",
+      "folio_number": "1049282444",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -100,27 +91,24 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_004_1049282373",
+    "tc_id": "TC_LUMP_POS_004_1049282446",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282373 (NRI/NRE - NRE)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282446 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "6500",
-      "folio_number": "1049282373",
-      "tax_code": "21",
-      "tax_status": "NRI/NRE",
-      "account_type": "NRE",
+      "folio_number": "1049282446",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -133,27 +121,24 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_005_1049282375",
+    "tc_id": "TC_LUMP_POS_005_1049282451",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282375 (PIO - NRO)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282451 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "7000",
-      "folio_number": "1049282375",
-      "tax_code": "76",
-      "tax_status": "PIO",
-      "account_type": "NRO",
+      "folio_number": "1049282451",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -166,27 +151,24 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_006_1049282374",
+    "tc_id": "TC_LUMP_POS_006_1049282447",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282374 (PIO - NRE)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282447 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "7500",
-      "folio_number": "1049282374",
-      "tax_code": "70",
-      "tax_status": "PIO",
-      "account_type": "NRE",
+      "folio_number": "1049282447",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -199,27 +181,24 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_007_1049282376",
+    "tc_id": "TC_LUMP_POS_007_1049282448",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282376 (Resident Minor Under Guardian - saving a/c guardian)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282448 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "8000",
-      "folio_number": "1049282376",
-      "tax_code": "2",
-      "tax_status": "Resident Minor Under Guardian",
-      "account_type": "saving a/c guardian",
+      "folio_number": "1049282448",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -232,27 +211,54 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_008_1049282379",
+    "tc_id": "TC_LUMP_POS_008_1049282449",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282379 (Sole Proprietorship - current)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282449 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "confirm_otp": "1234",
+      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
+      "scheme_slug": "AEF",
+      "scheme_code": "51Z",
+      "amount": "8500",
+      "folio_number": "1049282449",
+      "payment_mode": "Netbanking",
+      "bank_name": "HDFC Bank Ltd",
+      "submit_payment": true,
+      "simulator_status": "Success"
+    },
+    "expected": {
+      "url_not_contains": "/login",
+      "order_status": "Success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LUMP_POS_009_1049282450",
+    "category": "positive",
+    "tags": [
+      "e2e",
+      "lumpsum",
+      "payment"
+    ],
+    "test_name": "End-to-end Lumpsum investment for folio 1049282450 (PAN CSOPS7181Q)",
+    "action": "e2e_lumpsum_success",
+    "inputs": {
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "9000",
-      "folio_number": "1049282379",
-      "tax_code": "13",
-      "tax_status": "Sole Proprietorship",
-      "account_type": "current",
+      "folio_number": "1049282450",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,
@@ -265,93 +271,24 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_LUMP_POS_009_1049282377",
+    "tc_id": "TC_LUMP_POS_010_1049282452",
     "category": "positive",
     "tags": [
       "e2e",
       "lumpsum",
       "payment"
     ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282377 (Sole Proprietorship - savings)",
+    "test_name": "End-to-end Lumpsum investment for folio 1049282452 (PAN CSOPS7181Q)",
     "action": "e2e_lumpsum_success",
     "inputs": {
-      "pan": "eyzps3598j",
+      "pan": "CSOPS7181Q",
       "otp": "1234",
       "confirm_otp": "1234",
       "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
       "scheme_slug": "AEF",
       "scheme_code": "51Z",
       "amount": "9500",
-      "folio_number": "1049282377",
-      "tax_code": "13",
-      "tax_status": "Sole Proprietorship",
-      "account_type": "savings",
-      "payment_mode": "Netbanking",
-      "bank_name": "HDFC Bank Ltd",
-      "submit_payment": true,
-      "simulator_status": "Success"
-    },
-    "expected": {
-      "url_not_contains": "/login",
-      "order_status": "Success"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_LUMP_POS_010_1049282380",
-    "category": "positive",
-    "tags": [
-      "e2e",
-      "lumpsum",
-      "payment"
-    ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282380 (NRI-NRE Minor Under Guardian - NRE)",
-    "action": "e2e_lumpsum_success",
-    "inputs": {
-      "pan": "eyzps3598j",
-      "otp": "1234",
-      "confirm_otp": "1234",
-      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
-      "scheme_slug": "AEF",
-      "scheme_code": "51Z",
-      "amount": "10000",
-      "folio_number": "1049282380",
-      "tax_code": "27",
-      "tax_status": "NRI-NRE Minor Under Guardian",
-      "account_type": "NRE",
-      "payment_mode": "Netbanking",
-      "bank_name": "HDFC Bank Ltd",
-      "submit_payment": true,
-      "simulator_status": "Success"
-    },
-    "expected": {
-      "url_not_contains": "/login",
-      "order_status": "Success"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_LUMP_POS_011_1049282382",
-    "category": "positive",
-    "tags": [
-      "e2e",
-      "lumpsum",
-      "payment"
-    ],
-    "test_name": "End-to-end Lumpsum investment for folio 1049282382 (NRI-NRO Minor Under Guardian - NRO)",
-    "action": "e2e_lumpsum_success",
-    "inputs": {
-      "pan": "eyzps3598j",
-      "otp": "1234",
-      "confirm_otp": "1234",
-      "scheme_name": "Aditya Birla Sun Life Flexi Cap Fund",
-      "scheme_slug": "AEF",
-      "scheme_code": "51Z",
-      "amount": "11000",
-      "folio_number": "1049282382",
-      "tax_code": "28",
-      "tax_status": "NRI-NRO Minor Under Guardian",
-      "account_type": "NRO",
+      "folio_number": "1049282452",
       "payment_mode": "Netbanking",
       "bank_name": "HDFC Bank Ltd",
       "submit_payment": true,

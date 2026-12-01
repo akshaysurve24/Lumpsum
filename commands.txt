@@ -4,7 +4,7 @@
 
 # 1. Environment & Dependency Setup
 # ------------------------------------------------------------------------------
-cd d:\PW_Scripts\New_portal\Lumpsum\lumpsum_automation
+cd d:\PW_Scripts\New_portal\Lumpsum
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r config/requirements.txt
@@ -26,26 +26,49 @@ python scripts/debug_lumpsum_dynamic_flow.py --min-amount 5000 --max-amount 1500
 
 # 3. Run Parallel JSON-Driven Tests (tests/ uses static data/*.json ONLY)
 # ------------------------------------------------------------------------------
-# Full suite in parallel across CPU cores with global timeout retries:
-python -m pytest tests/DDjason_jounrey.py tests/DDjason_auth.py -n auto --reruns 2 --env=UAT
+# Run ALL tests in tests/ (discovers all DDjason_*.py suites via pytest.ini):
+python -m pytest -n auto --reruns 2 --env=UAT
+python -m pytest tests/DDjason_auth.py tests/DDjason_lumpsum_config.py tests/DDjason_payment.py tests/DDjason_jounrey.py -n auto --reruns 2 --env=UAT
+python -m pytest -n 4 --reruns 2 --env=UAT
+python -m pytest -n 4 --headed --reruns 2 --env=UAT
+python -m pytest --reruns 2 --env=UAT
+python -m pytest --collect-only -q
 
-# Run only Lumpsum Journey JSON suite in parallel:
+# Run individual test suites in parallel:
+python -m pytest tests/DDjason_auth.py -n 4 --reruns 2 --env=UAT
+python -m pytest tests/DDjason_lumpsum_config.py -n 4 --reruns 2 --env=UAT
+python -m pytest tests/DDjason_payment.py -n 4 --reruns 2 --env=UAT
 python -m pytest tests/DDjason_jounrey.py -n auto --reruns 2 --env=UAT
+python -m pytest tests/DDjason_lumpsum_config.py tests/DDjason_payment.py -n 4 --reruns 2 --env=UAT
 
-# Run only Authentication JSON suite in parallel:
-python -m pytest tests/DDjason_auth.py -n auto --reruns 2 --env=UAT
+# Run positive / negative / boundary separately per suite:
+python -m pytest tests/DDjason_lumpsum_config.py -k positive -n 4 --env=UAT
+python -m pytest tests/DDjason_lumpsum_config.py -k negative -n 4 --env=UAT
+python -m pytest tests/DDjason_lumpsum_config.py -k boundary -n 4 --env=UAT
+python -m pytest tests/DDjason_payment.py -k positive -n 4 --env=UAT
+python -m pytest tests/DDjason_payment.py -k negative -n 4 --env=UAT
+python -m pytest tests/DDjason_payment.py -k boundary -n 4 --env=UAT
+python -m pytest tests/DDjason_jounrey.py -m positive -n 4 --reruns 2 --env=UAT
 
-# Filter by category or marker:
+# Filter across all suites by marker:
 python -m pytest -m smoke -n auto --env=UAT
 python -m pytest -m positive -n auto --env=UAT
 python -m pytest -m negative -n auto --env=UAT
 python -m pytest -m boundary -n auto --env=UAT
+python -m pytest -m auth -n auto --env=UAT
+python -m pytest -m lumpsum -n auto --env=UAT
+python -m pytest -m payment -n auto --env=UAT
+python -m pytest -m e2e -n auto --env=UAT
 
 # Run single test case visually (headed + slowmo) for quick debugging:
-python -m pytest tests/DDjason_jounrey.py -k TC_LUMP_POS_001 --headed --slowmo 500 --reruns 0
+python -m pytest tests/DDjason_auth.py -k TC_AUTH_POS_001 --headed --slowmo 500 --reruns 0
+python -m pytest tests/DDjason_lumpsum_config.py -k TC_LCFG_POS_001 --headed --slowmo 500 --reruns 0
+python -m pytest tests/DDjason_payment.py -k TC_PAY_POS_001 --headed --slowmo 500 --reruns 0
+python -m pytest tests/DDjason_jounrey.py -k TC_LUMP_POS_001_1049282443 --headed --slowmo 500 --reruns 0
 
 # Run against PROD environment (read-only / auth checks recommended):
 python -m pytest tests/DDjason_auth.py -m "negative or boundary" -n auto --env=PROD
+
 
 # 4. Inspect Reports, Traces & Logs
 # ------------------------------------------------------------------------------

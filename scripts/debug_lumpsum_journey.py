@@ -20,6 +20,7 @@ from pages.simulator_page import SimulatorPage
 from pages.success_page import SuccessPage
 from utils.data_generator import generate_investor_metadata
 from utils.script_runner import ScriptRunner
+from utils.transaction_store import record_success_transaction
 
 
 def main() -> None:
@@ -75,6 +76,14 @@ def main() -> None:
             runner.record_step(f"Submitted BillDesk simulator status={env.simulator_status}")
 
             success_page.verify_success_page()
+            txn = record_success_transaction(
+                success_page,
+                folio_number=env.folio_number,
+                source=runner.script_name,
+                env=runner.urls.env,
+            )
+            runner.add_param("transaction_no", txn)
+            runner.record_step(f"Extracted and saved transaction '{txn}' for folio {env.folio_number}")
             success_page.click_track_status()
             success_page.click_back_to_home()
             runner.record_step("Verified order success screen, Track Status, and Back to Home")
