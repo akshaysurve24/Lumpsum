@@ -29,6 +29,10 @@ class SuccessPage(BasePage):
         self.transaction_ref_label: Locator = page.get_by_text(
             re.compile(r"Transaction\s*Reference\s*No\.?", re.IGNORECASE)
         ).first
+        
+    @property
+    def track_popup_close(self) -> Locator:
+        return self.page.get_by_role("button", name="Close dialog").first
 
     def verify_success_page(self, timeout: int = 30000) -> None:
         """Assert order confirmation screen rendered with Track Status action."""
@@ -67,6 +71,14 @@ class SuccessPage(BasePage):
         """Click Track Status to inspect order tracking details."""
         expect(self.track_status_btn).to_be_visible(timeout=10000)
         self.js_click(self.track_status_btn, step_name="click_track_status")
+    
+    def close_track_status(self) -> None:
+        """Click the Close dialog button on the Track Status popup."""
+        self.log("Closing 'Track Status popup'")
+        expect(self.track_popup_close).to_be_visible(timeout=15000)
+        expect(self.track_popup_close).to_be_enabled(timeout=15000)
+        self.track_popup_close.click()
+        self.capture("track_status_popup_close")
 
     def click_back_to_home(self) -> None:
         """Click Back to Home to return to investor dashboard."""

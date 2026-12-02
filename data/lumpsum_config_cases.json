@@ -2,6 +2,7 @@
   {
     "tc_id": "TC_LCFG_POS_001",
     "category": "positive",
+    "browser": "both",
     "tags": ["smoke", "lumpsum"],
     "test_name": "Valid amount, default folio, and terms consent enable Start Investing on DIY config page",
     "action": "valid_config_ready",
@@ -23,6 +24,7 @@
   {
     "tc_id": "TC_LCFG_POS_002",
     "category": "positive",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "Switching folio to 1049282371 with valid amount enables Start Investing",
     "action": "folio_switch_ready",
@@ -44,6 +46,7 @@
   {
     "tc_id": "TC_LCFG_POS_003",
     "category": "positive",
+    "browser": "both",
     "tags": ["smoke", "lumpsum"],
     "test_name": "Valid Lumpsum configuration and confirmation OTP redirect to Payment page",
     "action": "valid_config_submit_to_payment",
@@ -65,6 +68,7 @@
   {
     "tc_id": "TC_LCFG_NEG_001",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["smoke", "lumpsum"],
     "test_name": "Zero amount (0) is rejected on Lumpsum DIY config page",
     "action": "zero_amount",
@@ -85,6 +89,7 @@
   {
     "tc_id": "TC_LCFG_NEG_002",
     "category": "negative",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "Empty investment amount keeps Start Investing button disabled",
     "action": "empty_amount",
@@ -105,6 +110,7 @@
   {
     "tc_id": "TC_LCFG_NEG_003",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["lumpsum"],
     "test_name": "Alphabetic amount input (abc) is stripped or blocks Start Investing",
     "action": "non_numeric_amount",
@@ -126,6 +132,7 @@
   {
     "tc_id": "TC_LCFG_NEG_004",
     "category": "negative",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "Negative sign in amount (-1000) is stripped or rejected",
     "action": "negative_sign_amount",
@@ -147,6 +154,7 @@
   {
     "tc_id": "TC_LCFG_NEG_005",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["smoke", "lumpsum"],
     "test_name": "Below minimum amount (500) is rejected on Lumpsum DIY config page",
     "action": "below_min_amount",
@@ -167,6 +175,7 @@
   {
     "tc_id": "TC_LCFG_NEG_006",
     "category": "negative",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "Valid amount without terms consent keeps Start Investing disabled",
     "action": "missing_terms",
@@ -187,6 +196,7 @@
   {
     "tc_id": "TC_LCFG_NEG_007",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["lumpsum"],
     "test_name": "Incomplete 3-digit confirmation OTP (123) blocks redirect to /payment",
     "action": "incomplete_confirm_otp",
@@ -208,6 +218,7 @@
   {
     "tc_id": "TC_LCFG_NEG_008",
     "category": "negative",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "Invalid 4-digit confirmation OTP (0000) blocks redirect to /payment",
     "action": "invalid_confirm_otp",
@@ -229,6 +240,7 @@
   {
     "tc_id": "TC_LCFG_BND_001",
     "category": "boundary",
+    "browser": "chromium",
     "tags": ["lumpsum"],
     "test_name": "Just below minimum boundary (999) is rejected on Lumpsum DIY config page",
     "action": "below_min_amount",
@@ -249,6 +261,7 @@
   {
     "tc_id": "TC_LCFG_BND_002",
     "category": "boundary",
+    "browser": "both",
     "tags": ["smoke", "lumpsum"],
     "test_name": "Exact minimum threshold (1000) enables Start Investing",
     "action": "exact_min_amount",
@@ -269,6 +282,7 @@
   {
     "tc_id": "TC_LCFG_BND_003",
     "category": "boundary",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "Just above minimum boundary (1001) enables Start Investing",
     "action": "above_min_amount",
@@ -289,6 +303,7 @@
   {
     "tc_id": "TC_LCFG_BND_004",
     "category": "boundary",
+    "browser": "chromium",
     "tags": ["lumpsum"],
     "test_name": "Leading-zero minimum amount (01000) normalizes and enables Start Investing",
     "action": "leading_zero_amount",
@@ -309,6 +324,7 @@
   {
     "tc_id": "TC_LCFG_BND_005",
     "category": "boundary",
+    "browser": "edge",
     "tags": ["lumpsum"],
     "test_name": "High investment boundary (100000) enables Start Investing for folio 1049282369",
     "action": "high_investment_boundary",
@@ -329,6 +345,7 @@
   {
     "tc_id": "TC_LCFG_BND_006",
     "category": "boundary",
+    "browser": "chromium",
     "tags": ["lumpsum"],
     "test_name": "High investment boundary (100000) enables Start Investing after folio switch (1049282371)",
     "action": "high_investment_boundary",

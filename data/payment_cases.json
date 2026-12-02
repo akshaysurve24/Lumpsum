@@ -2,6 +2,7 @@
   {
     "tc_id": "TC_PAY_POS_001",
     "category": "positive",
+    "browser": "both",
     "tags": ["smoke", "payment"],
     "test_name": "Payment preview loads with Netbanking, HDFC Bank Ltd selected, and Proceed enabled",
     "action": "payment_preview_ready",
@@ -26,6 +27,7 @@
   {
     "tc_id": "TC_PAY_POS_002",
     "category": "positive",
+    "browser": "edge",
     "tags": ["payment"],
     "test_name": "Clicking Proceed on Payment page navigates to BillDesk callback simulator",
     "action": "proceed_to_simulator",
@@ -49,6 +51,7 @@
   {
     "tc_id": "TC_PAY_POS_003",
     "category": "positive",
+    "browser": "both",
     "tags": ["smoke", "payment"],
     "test_name": "Payment submission with simulator Success reaches order confirmation screen",
     "action": "payment_simulator_success",
@@ -74,6 +77,7 @@
   {
     "tc_id": "TC_PAY_NEG_001",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["smoke", "payment"],
     "test_name": "Unavailable bank name is rejected without fallback on Payment page",
     "action": "unavailable_bank_selection",
@@ -97,6 +101,7 @@
   {
     "tc_id": "TC_PAY_NEG_002",
     "category": "negative",
+    "browser": "edge",
     "tags": ["payment"],
     "test_name": "Empty bank name is rejected when strict selection is requested",
     "action": "empty_bank_name",
@@ -120,6 +125,7 @@
   {
     "tc_id": "TC_PAY_NEG_003",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["payment"],
     "test_name": "Special-character bank query (@#$InvalidBank) does not match any dropdown option",
     "action": "special_char_bank_name",
@@ -143,6 +149,7 @@
   {
     "tc_id": "TC_PAY_NEG_004",
     "category": "negative",
+    "browser": "both",
     "tags": ["smoke", "payment"],
     "test_name": "Payment callback simulator Failure blocks navigation to /success",
     "action": "payment_simulator_failure",
@@ -167,6 +174,7 @@
   {
     "tc_id": "TC_PAY_BND_001",
     "category": "boundary",
+    "browser": "both",
     "tags": ["smoke", "payment"],
     "test_name": "Minimum investment amount (1000) loads Payment preview with Proceed enabled",
     "action": "min_amount_payment_preview",
@@ -191,6 +199,7 @@
   {
     "tc_id": "TC_PAY_BND_002",
     "category": "boundary",
+    "browser": "chromium",
     "tags": ["payment"],
     "test_name": "High investment boundary (100000) loads Payment preview with Proceed enabled",
     "action": "high_amount_payment_preview",
@@ -215,6 +224,7 @@
   {
     "tc_id": "TC_PAY_BND_003",
     "category": "boundary",
+    "browser": "edge",
     "tags": ["payment"],
     "test_name": "Lowercase bank name (hdfc bank ltd) matches case-insensitively and enables Proceed",
     "action": "case_insensitive_bank_match",
@@ -239,6 +249,7 @@
   {
     "tc_id": "TC_PAY_BND_004",
     "category": "boundary",
+    "browser": "chromium",
     "tags": ["payment"],
     "test_name": "Whitespace-padded bank name (  HDFC Bank Ltd  ) trims cleanly and enables Proceed",
     "action": "whitespace_padded_bank_match",

@@ -64,6 +64,7 @@ def _run_e2e_lumpsum_success(
     )
     allure.dynamic.parameter("transaction_no", txn)
     success_page.click_track_status()
+    success_page.close_track_status()
     success_page.click_back_to_home()
 
     expected_url_part = str(expected.get("url_not_contains", "/login"))

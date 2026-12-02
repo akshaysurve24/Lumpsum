@@ -2,6 +2,7 @@
   {
     "tc_id": "TC_AUTH_POS_001",
     "category": "positive",
+    "browser": "both",
     "tags": ["smoke", "auth"],
     "test_name": "Valid PAN, terms consent, and 4-digit OTP login redirect",
     "action": "valid_login",
@@ -18,6 +19,7 @@
   {
     "tc_id": "TC_AUTH_NEG_001",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["smoke", "auth"],
     "test_name": "Short 9-character PAN keeps Continue button disabled",
     "action": "short_pan",
@@ -33,6 +35,7 @@
   {
     "tc_id": "TC_AUTH_NEG_002",
     "category": "negative",
+    "browser": "edge",
     "tags": ["auth"],
     "test_name": "Empty PAN with terms checked keeps Continue button disabled",
     "action": "empty_pan",
@@ -48,6 +51,7 @@
   {
     "tc_id": "TC_AUTH_NEG_003",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["auth"],
     "test_name": "Special character in PAN is stripped or blocks Continue button",
     "action": "special_chars_pan",
@@ -64,6 +68,7 @@
   {
     "tc_id": "TC_AUTH_NEG_004",
     "category": "negative",
+    "browser": "edge",
     "tags": ["auth"],
     "test_name": "Valid PAN without terms consent keeps Continue button disabled",
     "action": "missing_terms",
@@ -79,6 +84,7 @@
   {
     "tc_id": "TC_AUTH_NEG_005",
     "category": "negative",
+    "browser": "chromium",
     "tags": ["auth"],
     "test_name": "Incomplete 3-digit OTP prevents dashboard navigation",
     "action": "incomplete_otp",
@@ -95,6 +101,7 @@
   {
     "tc_id": "TC_AUTH_NEG_006",
     "category": "negative",
+    "browser": "edge",
     "tags": ["auth"],
     "test_name": "Invalid 4-digit OTP (0000) is rejected and keeps user off dashboard",
     "action": "invalid_otp",
@@ -111,6 +118,7 @@
   {
     "tc_id": "TC_AUTH_BND_001",
     "category": "boundary",
+    "browser": "both",
     "tags": ["smoke", "auth"],
     "test_name": "Lowercase PAN auto-normalizes to uppercase and enables Continue",
     "action": "lowercase_pan",
@@ -127,6 +135,7 @@
   {
     "tc_id": "TC_AUTH_BND_002",
     "category": "boundary",
+    "browser": "chromium",
     "tags": ["auth"],
     "test_name": "Over-length PAN input truncates strictly to 10 characters",
     "action": "pan_max_length_truncation",
@@ -142,6 +151,7 @@
   {
     "tc_id": "TC_AUTH_BND_003",
     "category": "boundary",
+    "browser": "edge",
     "tags": ["auth"],
     "test_name": "Exact 10-character uppercase PAN enables Continue when terms accepted",
     "action": "exact_pan_length",

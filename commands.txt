@@ -69,6 +69,20 @@ python -m pytest tests/DDjason_jounrey.py -k TC_LUMP_POS_001_1049282443 --headed
 # Run against PROD environment (read-only / auth checks recommended):
 python -m pytest tests/DDjason_auth.py -m "negative or boundary" -n auto --env=PROD
 
+# Multi-Browser Execution Modes (JSON 'browser' field: 'chromium', 'edge', 'both'):
+# 1) Honor per-case JSON 'browser' targets (default --browser-mode=alternate):
+python -m pytest tests/DDjason_auth.py -n 4 --browser-mode=alternate --env=UAT
+python -m pytest tests/DDjason_auth.py -n 4 --browser-mode=alternate --headed --env=UAT
+
+# 2) Filter by JSON browser marker (-m chrome or -m edge):
+python -m pytest -m chrome -n 4 --env=UAT
+python -m pytest -m edge -n 4 --env=UAT
+
+# 3) CLI override to force Chrome-only (backward-compatible) or Edge-only:
+python -m pytest tests/DDjason_auth.py -n 4 --browser-mode=chrome --env=UAT
+python -m pytest tests/DDjason_auth.py -n 4 --browser-mode=chrome --browser-channel=chrome --env=UAT
+python -m pytest tests/DDjason_auth.py -n 4 --browser-mode=edge --env=UAT
+
 
 # 4. Inspect Reports, Traces & Logs
 # ------------------------------------------------------------------------------

@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 import pytest
 
+from config.browser_config import resolve_case_browsers
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 
@@ -38,15 +40,34 @@ def load_json_cases(filename: str, category: Optional[str] = None, only_enabled:
 
 
 def build_pytest_params(filename: str, category: Optional[str] = None) -> List[Any]:
-    """Convert JSON test case objects into pytest.param entries with category & tag markers."""
+    """Convert JSON test case objects into pytest.param entries with category, tag, and browser marks."""
     params = []
     for case in load_json_cases(filename=filename, category=category, only_enabled=True):
         tc_id = str(case["tc_id"])
-        cat_mark = getattr(pytest.mark, str(case["category"]).strip().lower())
-        marks = [cat_mark]
+        cat_name = str(case["category"]).strip().lower()
+        base_marks = [getattr(pytest.mark, cat_name)]
+        seen_mark_names = {cat_name}
         for tag in case.get("tags", []):
             tag_name = str(tag).strip().lower()
-            if tag_name and tag_name != str(case["category"]).strip().lower():
-                marks.append(getattr(pytest.mark, tag_name))
-        params.append(pytest.param(case, id=tc_id, marks=marks))
+            if tag_name and tag_name not in seen_mark_names:
+                base_marks.append(getattr(pytest.mark, tag_name))
+                seen_mark_names.add(tag_name)
+
+        browsers = resolve_case_browsers(case.get("browser"), tc_id=tc_id, file_name=filename)
+        if not browsers:
+            params.append(pytest.param(case, id=tc_id, marks=base_marks))
+            continue
+
+        multi_browser = len(browsers) > 1
+        for browser_key in browsers:
+            case_copy = dict(case)
+            case_copy["_target_browser"] = browser_key
+            if multi_browser:
+                # Keep expanded IDs unique per browser so logs, screenshots, traces, and Allure never collide.
+                case_copy["tc_id"] = f"{tc_id}_{browser_key}"
+            param_id = case_copy["tc_id"]
+            marks = list(base_marks)
+            if browser_key not in seen_mark_names:
+                marks.append(getattr(pytest.mark, browser_key))
+            params.append(pytest.param(case_copy, id=param_id, marks=marks))
     return params

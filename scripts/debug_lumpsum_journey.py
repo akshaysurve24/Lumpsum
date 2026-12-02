@@ -85,8 +85,9 @@ def main() -> None:
             runner.add_param("transaction_no", txn)
             runner.record_step(f"Extracted and saved transaction '{txn}' for folio {env.folio_number}")
             success_page.click_track_status()
+            success_page.close_track_status()
             success_page.click_back_to_home()
-            runner.record_step("Verified order success screen, Track Status, and Back to Home")
+            runner.record_step("Verified order success screen, Track Status open/close, and Back to Home")
 
 
 if __name__ == "__main__":

@@ -9,16 +9,23 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Iterator, List, Optional
 import allure
 import pytest
-from playwright.sync_api import Browser, Page
+from playwright.sync_api import Browser, Page, Playwright
 
 # Ensure repo-root packages (config/, pages/, utils/) import cleanly regardless of invocation cwd.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from config.browser_config import (
+    BROWSER_MODES,
+    BrowserPool,
+    assign_browsers_for_items,
+    browser_display_name,
+    normalize_browser_mode,
+)
 from config.urls import AppURLs, resolve_urls
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
@@ -61,6 +68,13 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=20000,
         help="Default Playwright action timeout in milliseconds (default: 20000).",
     )
+    group.addoption(
+        "--browser-mode",
+        action="store",
+        default="alternate",
+        choices=list(BROWSER_MODES),
+        help="Browser selection mode for tests/: alternate (Chrome/Edge, default), chrome, chromium, or edge.",
+    )
 
 
 def _is_master_node(config: pytest.Config) -> bool:
@@ -88,13 +102,26 @@ def pytest_configure(config: pytest.Config) -> None:
         moved = archive_old_logs()
         init_run_logging(run_prefix="execution")
         clean_allure_results()
+        mode = normalize_browser_mode(config.getoption("--browser-mode"))
         log_step(
-            f"Pytest session initialized (archived {moved} old log file(s)) | env={config.getoption('--env').upper()}",
+            (
+                f"Pytest session initialized (archived {moved} old log file(s)) "
+                f"| env={config.getoption('--env').upper()} | browser_mode={mode}"
+            ),
             status="INFO",
             tc_id="SESSION",
             worker_id="master",
             component="Conftest",
         )
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config, items: List[pytest.Item]) -> None:
+    """Assign Chrome/Edge deterministically across tests/ before -k/-m filters or order plugins."""
+    # Running with tryfirst=True ensures a test keeps the exact same assigned browser even when
+    # filtered via -k/-m, retried with --reruns, or dispatched across parallel xdist workers.
+    mode = normalize_browser_mode(config.getoption("--browser-mode"))
+    assign_browsers_for_items(items=items, mode=mode, tests_dir=PROJECT_ROOT / "tests")
 
 
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
@@ -144,11 +171,11 @@ def browser_context_args(browser_context_args: Dict) -> Dict:
 
 
 @pytest.fixture(scope="session")
-def browser_type_launch_args(browser_type_launch_args: Dict) -> Dict:
+def browser_type_launch_args(browser_type_launch_args: Dict, browser_name: str) -> Dict:
     """Ensure browser maximizes cleanly when headed and supports visual debugging flags."""
     # Overrides pytest-playwright browser launch options so `--headed` runs open maximized.
     existing_args = list(browser_type_launch_args.get("args", []))
-    if "--start-maximized" not in existing_args:
+    if browser_name == "chromium" and "--start-maximized" not in existing_args:
         existing_args.append("--start-maximized")
     return {
         **browser_type_launch_args,
@@ -206,20 +233,68 @@ def _resolve_tc_id(request: pytest.FixtureRequest) -> str:
     return request.node.name
 
 
+@pytest.fixture(scope="session")
+def browser_mode(request: pytest.FixtureRequest) -> str:
+    """Return validated browser selection mode ('alternate', 'chrome', or 'edge')."""
+    return normalize_browser_mode(request.config.getoption("--browser-mode"))
+
+
+@pytest.fixture(scope="session")
+def browser_pool(
+    playwright: Playwright,
+    browser_type_launch_args: Dict[str, Any],
+    browser_name: str,
+) -> Iterator[BrowserPool]:
+    """Session-scoped BrowserPool that lazily launches and reuses Chrome/Edge instances."""
+    # Why: Reusing 1 Chrome + 1 Edge Browser per worker process avoids launching a fresh browser
+    # process for every test while still giving each test its own isolated BrowserContext/Page.
+    pool = BrowserPool(
+        playwright=playwright,
+        base_launch_args=browser_type_launch_args,
+        cli_browser_name=browser_name,
+    )
+    try:
+        yield pool
+    finally:
+        pool.close_all()
+
+
+@pytest.fixture
+def assigned_browser(
+    request: pytest.FixtureRequest,
+    browser_mode: str,
+    browser_name: str,
+) -> str:
+    """Resolve the deterministic target browser ('chrome' or 'edge') for the current test."""
+    # Respect explicit non-Chromium --browser flags (firefox/webkit) from pytest-playwright.
+    if (browser_name or "chromium").strip().lower() in ("firefox", "webkit"):
+        return browser_name.strip().lower()
+    assigned = getattr(request.node, "_assigned_browser", None)
+    if assigned:
+        return str(assigned)
+    return "edge" if browser_mode == "edge" else "chrome"
+
+
 @pytest.fixture
 def app_page(
-    browser: Browser,
+    browser_pool: BrowserPool,
+    assigned_browser: str,
     browser_context_args: Dict,
     request: pytest.FixtureRequest,
     action_timeout_ms: int,
-) -> Page:
+) -> Iterator[Page]:
     """Isolated per-test Playwright Page with tracing, API logging, screenshots, and Allure attachments."""
     # Why: Each test gets an isolated BrowserContext so cookies/auth tokens never leak between
-    # parallel xdist tests. Used directly by tests/DDjason_auth.py, and as the base fixture for
-    # `lumpsum_config_page` and `payment_page` so setup failures still capture traces/screenshots.
+    # alternating Chrome/Edge tests or parallel xdist workers. Used directly by tests/DDjason_auth.py,
+    # and as the base fixture for `lumpsum_config_page` and `payment_page`.
     tc_id = _resolve_tc_id(request)
+    browser_label = browser_display_name(assigned_browser)
     attempt = int(getattr(request.node, "execution_count", 1))
     worker_id = _worker_id(request.config)
+
+    # Record assigned browser in Allure immediately so even setup failures carry browser metadata.
+    allure.dynamic.parameter("browser", browser_label)
+    allure.dynamic.label("browser", browser_label)
 
     media_ctx = MediaManager.start_context(
         mode="tests",
@@ -228,29 +303,39 @@ def app_page(
         worker_id=worker_id,
     )
 
-    context = browser.new_context(**browser_context_args)
-    TraceManager.start(context)
-    pw_page = context.new_page()
-    pw_page.set_default_timeout(action_timeout_ms)
-    pw_page.set_default_navigation_timeout(max(action_timeout_ms, 30000))
-    attach_api_logger(pw_page, tc_id=tc_id, worker_id=worker_id)
-
-    log_step(
-        f"Starting test attempt={attempt}",
-        status="INFO",
-        tc_id=tc_id,
-        worker_id=worker_id,
-        component="PytestFixture",
-    )
+    context = None
+    pw_page: Optional[Page] = None
+    setup_error: Optional[BaseException] = None
     started = time.perf_counter()
 
     try:
+        active_browser: Browser = browser_pool.get_browser(assigned_browser)
+        context = active_browser.new_context(**browser_context_args)
+        TraceManager.start(context)
+        pw_page = context.new_page()
+        pw_page.set_default_timeout(action_timeout_ms)
+        pw_page.set_default_navigation_timeout(max(action_timeout_ms, 30000))
+        attach_api_logger(pw_page, tc_id=tc_id, worker_id=worker_id)
+
+        log_step(
+            f"Starting test attempt={attempt} | browser={browser_label}",
+            status="INFO",
+            tc_id=tc_id,
+            worker_id=worker_id,
+            component="PytestFixture",
+        )
         yield pw_page
+    except BaseException as exc:
+        setup_error = exc
+        raise
     finally:
         duration_s = time.perf_counter() - started
         outcome, details = _classify_outcome(request.node)
+        if setup_error is not None and outcome == "PASS":
+            outcome = "ERROR"
+            details = str(setup_error)
 
-        if outcome != "PASS" and not pw_page.is_closed():
+        if outcome != "PASS" and pw_page is not None and not pw_page.is_closed():
             MediaManager.capture_screenshot(
                 pw_page,
                 page_name="Failure",
@@ -258,14 +343,16 @@ def app_page(
                 is_final=True,
             )
 
-        trace_path: Optional[Path] = TraceManager.stop_and_save(
-            context,
-            mode="tests",
-            run_id=tc_id,
-            outcome=outcome,
-            attempt=attempt,
-            worker_id=worker_id,
-        )
+        trace_path: Optional[Path] = None
+        if context is not None:
+            trace_path = TraceManager.stop_and_save(
+                context,
+                mode="tests",
+                run_id=tc_id,
+                outcome=outcome,
+                attempt=attempt,
+                worker_id=worker_id,
+            )
 
         # Attach full-page screenshots, trace archive, and log locations to Allure
         for shot in media_ctx.captured_files:
@@ -277,6 +364,7 @@ def app_page(
             "\n".join(
                 [
                     f"tc_id={tc_id}",
+                    f"browser={browser_label}",
                     f"outcome={outcome}",
                     f"attempt={attempt}",
                     f"worker_id={worker_id}",
@@ -289,14 +377,16 @@ def app_page(
             name="Execution Artifacts",
         )
 
-        try:
-            pw_page.close()
-        except Exception:
-            pass
-        try:
-            context.close()
-        except Exception:
-            pass
+        if pw_page is not None:
+            try:
+                pw_page.close()
+            except Exception:
+                pass
+        if context is not None:
+            try:
+                context.close()
+            except Exception:
+                pass
 
         log_outcome(
             tc_id=tc_id,
@@ -305,6 +395,7 @@ def app_page(
             duration_s=duration_s,
             worker_id=worker_id,
             details=details,
+            browser=browser_label,
         )
         MediaManager.clear_context()
 

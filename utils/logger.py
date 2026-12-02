@@ -160,13 +160,15 @@ def log_outcome(
     duration_s: float = 0.0,
     worker_id: str = "main",
     details: str = "",
+    browser: Optional[str] = None,
 ) -> None:
-    """Record final outcome (PASS, FAIL, ERROR, TIMEOUT) with attempt and timing metadata."""
+    """Record final outcome (PASS, FAIL, ERROR, TIMEOUT) with attempt, browser, and timing metadata."""
     normalized = outcome.upper()
     if normalized not in ("PASS", "FAIL", "ERROR", "TIMEOUT"):
         normalized = "ERROR"
+    browser_part = f" | browser={browser}" if browser else ""
     detail_suffix = f" | {details}" if details else ""
-    msg = f"OUTCOME={normalized} | attempt={attempt} | duration={duration_s:.2f}s{detail_suffix}"
+    msg = f"OUTCOME={normalized}{browser_part} | attempt={attempt} | duration={duration_s:.2f}s{detail_suffix}"
     log_step(msg, status=normalized, tc_id=tc_id, worker_id=worker_id, component="Outcome")
 
 

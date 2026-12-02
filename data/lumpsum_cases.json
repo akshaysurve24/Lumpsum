@@ -2,6 +2,7 @@
   {
     "tc_id": "TC_LUMP_POS_001_1049282443",
     "category": "positive",
+    "browser": "both",
     "tags": [
       "smoke",
       "e2e",
@@ -33,6 +34,7 @@
   {
     "tc_id": "TC_LUMP_POS_002_1049282445",
     "category": "positive",
+    "browser": "edge",
     "tags": [
       "e2e",
       "lumpsum",
@@ -63,6 +65,7 @@
   {
     "tc_id": "TC_LUMP_POS_003_1049282444",
     "category": "positive",
+    "browser": "chromium",
     "tags": [
       "e2e",
       "lumpsum",
@@ -93,6 +96,7 @@
   {
     "tc_id": "TC_LUMP_POS_004_1049282446",
     "category": "positive",
+    "browser": "edge",
     "tags": [
       "e2e",
       "lumpsum",
@@ -123,6 +127,7 @@
   {
     "tc_id": "TC_LUMP_POS_005_1049282451",
     "category": "positive",
+    "browser": "chromium",
     "tags": [
       "e2e",
       "lumpsum",
@@ -153,6 +158,7 @@
   {
     "tc_id": "TC_LUMP_POS_006_1049282447",
     "category": "positive",
+    "browser": "edge",
     "tags": [
       "e2e",
       "lumpsum",
@@ -183,6 +189,7 @@
   {
     "tc_id": "TC_LUMP_POS_007_1049282448",
     "category": "positive",
+    "browser": "chromium",
     "tags": [
       "e2e",
       "lumpsum",
@@ -213,6 +220,7 @@
   {
     "tc_id": "TC_LUMP_POS_008_1049282449",
     "category": "positive",
+    "browser": "edge",
     "tags": [
       "e2e",
       "lumpsum",
@@ -243,6 +251,7 @@
   {
     "tc_id": "TC_LUMP_POS_009_1049282450",
     "category": "positive",
+    "browser": "chromium",
     "tags": [
       "e2e",
       "lumpsum",
@@ -273,6 +282,7 @@
   {
     "tc_id": "TC_LUMP_POS_010_1049282452",
     "category": "positive",
+    "browser": "edge",
     "tags": [
       "e2e",
       "lumpsum",
@@ -303,6 +313,7 @@
   {
     "tc_id": "TC_LUMP_NEG_000_ZERO_AMOUNT",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "smoke",
       "lumpsum"
@@ -326,6 +337,7 @@
   {
     "tc_id": "TC_LUMP_NEG_000_SIMULATOR_FAILURE",
     "category": "negative",
+    "browser": "both",
     "tags": [
       "payment",
       "e2e"
@@ -351,6 +363,7 @@
   {
     "tc_id": "TC_LUMP_NEG_001_BELOW_MIN_1049282369",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "smoke",
       "lumpsum"
@@ -374,6 +387,7 @@
   {
     "tc_id": "TC_LUMP_NEG_001_MISSING_TERMS_1049282369",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -396,6 +410,7 @@
   {
     "tc_id": "TC_LUMP_NEG_001_INVALID_OTP_1049282369",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -419,6 +434,7 @@
   {
     "tc_id": "TC_LUMP_NEG_002_BELOW_MIN_1049282371",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -441,6 +457,7 @@
   {
     "tc_id": "TC_LUMP_NEG_002_MISSING_TERMS_1049282371",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -463,6 +480,7 @@
   {
     "tc_id": "TC_LUMP_NEG_002_INVALID_OTP_1049282371",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -486,6 +504,7 @@
   {
     "tc_id": "TC_LUMP_NEG_003_BELOW_MIN_1049282372",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -508,6 +527,7 @@
   {
     "tc_id": "TC_LUMP_NEG_003_MISSING_TERMS_1049282372",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -530,6 +550,7 @@
   {
     "tc_id": "TC_LUMP_NEG_003_INVALID_OTP_1049282372",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -553,6 +574,7 @@
   {
     "tc_id": "TC_LUMP_NEG_004_BELOW_MIN_1049282373",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -575,6 +597,7 @@
   {
     "tc_id": "TC_LUMP_NEG_004_MISSING_TERMS_1049282373",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -597,6 +620,7 @@
   {
     "tc_id": "TC_LUMP_NEG_004_INVALID_OTP_1049282373",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -620,6 +644,7 @@
   {
     "tc_id": "TC_LUMP_NEG_005_BELOW_MIN_1049282375",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -642,6 +667,7 @@
   {
     "tc_id": "TC_LUMP_NEG_005_MISSING_TERMS_1049282375",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -664,6 +690,7 @@
   {
     "tc_id": "TC_LUMP_NEG_005_INVALID_OTP_1049282375",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -687,6 +714,7 @@
   {
     "tc_id": "TC_LUMP_NEG_006_BELOW_MIN_1049282374",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -709,6 +737,7 @@
   {
     "tc_id": "TC_LUMP_NEG_006_MISSING_TERMS_1049282374",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -731,6 +760,7 @@
   {
     "tc_id": "TC_LUMP_NEG_006_INVALID_OTP_1049282374",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -754,6 +784,7 @@
   {
     "tc_id": "TC_LUMP_NEG_007_BELOW_MIN_1049282376",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -776,6 +807,7 @@
   {
     "tc_id": "TC_LUMP_NEG_007_MISSING_TERMS_1049282376",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -798,6 +830,7 @@
   {
     "tc_id": "TC_LUMP_NEG_007_INVALID_OTP_1049282376",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -821,6 +854,7 @@
   {
     "tc_id": "TC_LUMP_NEG_008_BELOW_MIN_1049282379",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -843,6 +877,7 @@
   {
     "tc_id": "TC_LUMP_NEG_008_MISSING_TERMS_1049282379",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -865,6 +900,7 @@
   {
     "tc_id": "TC_LUMP_NEG_008_INVALID_OTP_1049282379",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -888,6 +924,7 @@
   {
     "tc_id": "TC_LUMP_NEG_009_BELOW_MIN_1049282377",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -910,6 +947,7 @@
   {
     "tc_id": "TC_LUMP_NEG_009_MISSING_TERMS_1049282377",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -932,6 +970,7 @@
   {
     "tc_id": "TC_LUMP_NEG_009_INVALID_OTP_1049282377",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -955,6 +994,7 @@
   {
     "tc_id": "TC_LUMP_NEG_010_BELOW_MIN_1049282380",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -977,6 +1017,7 @@
   {
     "tc_id": "TC_LUMP_NEG_010_MISSING_TERMS_1049282380",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -999,6 +1040,7 @@
   {
     "tc_id": "TC_LUMP_NEG_010_INVALID_OTP_1049282380",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1022,6 +1064,7 @@
   {
     "tc_id": "TC_LUMP_NEG_011_BELOW_MIN_1049282382",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1044,6 +1087,7 @@
   {
     "tc_id": "TC_LUMP_NEG_011_MISSING_TERMS_1049282382",
     "category": "negative",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1066,6 +1110,7 @@
   {
     "tc_id": "TC_LUMP_NEG_011_INVALID_OTP_1049282382",
     "category": "negative",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1089,6 +1134,7 @@
   {
     "tc_id": "TC_LUMP_BND_001_EXACT_MIN_1049282369",
     "category": "boundary",
+    "browser": "both",
     "tags": [
       "smoke",
       "lumpsum"
@@ -1112,6 +1158,7 @@
   {
     "tc_id": "TC_LUMP_BND_001_BELOW_MIN_EDGE_1049282369",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1134,6 +1181,7 @@
   {
     "tc_id": "TC_LUMP_BND_001_HIGH_INVEST_1049282369",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1156,6 +1204,7 @@
   {
     "tc_id": "TC_LUMP_BND_002_EXACT_MIN_1049282371",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1178,6 +1227,7 @@
   {
     "tc_id": "TC_LUMP_BND_002_BELOW_MIN_EDGE_1049282371",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1200,6 +1250,7 @@
   {
     "tc_id": "TC_LUMP_BND_002_HIGH_INVEST_1049282371",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1222,6 +1273,7 @@
   {
     "tc_id": "TC_LUMP_BND_003_EXACT_MIN_1049282372",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1244,6 +1296,7 @@
   {
     "tc_id": "TC_LUMP_BND_003_BELOW_MIN_EDGE_1049282372",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1266,6 +1319,7 @@
   {
     "tc_id": "TC_LUMP_BND_003_HIGH_INVEST_1049282372",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1288,6 +1342,7 @@
   {
     "tc_id": "TC_LUMP_BND_004_EXACT_MIN_1049282373",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1310,6 +1365,7 @@
   {
     "tc_id": "TC_LUMP_BND_004_BELOW_MIN_EDGE_1049282373",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1332,6 +1388,7 @@
   {
     "tc_id": "TC_LUMP_BND_004_HIGH_INVEST_1049282373",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1354,6 +1411,7 @@
   {
     "tc_id": "TC_LUMP_BND_005_EXACT_MIN_1049282375",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1376,6 +1434,7 @@
   {
     "tc_id": "TC_LUMP_BND_005_BELOW_MIN_EDGE_1049282375",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1398,6 +1457,7 @@
   {
     "tc_id": "TC_LUMP_BND_005_HIGH_INVEST_1049282375",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1420,6 +1480,7 @@
   {
     "tc_id": "TC_LUMP_BND_006_EXACT_MIN_1049282374",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1442,6 +1503,7 @@
   {
     "tc_id": "TC_LUMP_BND_006_BELOW_MIN_EDGE_1049282374",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1464,6 +1526,7 @@
   {
     "tc_id": "TC_LUMP_BND_006_HIGH_INVEST_1049282374",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1486,6 +1549,7 @@
   {
     "tc_id": "TC_LUMP_BND_007_EXACT_MIN_1049282376",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1508,6 +1572,7 @@
   {
     "tc_id": "TC_LUMP_BND_007_BELOW_MIN_EDGE_1049282376",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1530,6 +1595,7 @@
   {
     "tc_id": "TC_LUMP_BND_007_HIGH_INVEST_1049282376",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1552,6 +1618,7 @@
   {
     "tc_id": "TC_LUMP_BND_008_EXACT_MIN_1049282379",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1574,6 +1641,7 @@
   {
     "tc_id": "TC_LUMP_BND_008_BELOW_MIN_EDGE_1049282379",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1596,6 +1664,7 @@
   {
     "tc_id": "TC_LUMP_BND_008_HIGH_INVEST_1049282379",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1618,6 +1687,7 @@
   {
     "tc_id": "TC_LUMP_BND_009_EXACT_MIN_1049282377",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1640,6 +1710,7 @@
   {
     "tc_id": "TC_LUMP_BND_009_BELOW_MIN_EDGE_1049282377",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1662,6 +1733,7 @@
   {
     "tc_id": "TC_LUMP_BND_009_HIGH_INVEST_1049282377",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1684,6 +1756,7 @@
   {
     "tc_id": "TC_LUMP_BND_010_EXACT_MIN_1049282380",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1706,6 +1779,7 @@
   {
     "tc_id": "TC_LUMP_BND_010_BELOW_MIN_EDGE_1049282380",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1728,6 +1802,7 @@
   {
     "tc_id": "TC_LUMP_BND_010_HIGH_INVEST_1049282380",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1750,6 +1825,7 @@
   {
     "tc_id": "TC_LUMP_BND_011_EXACT_MIN_1049282382",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
@@ -1772,6 +1848,7 @@
   {
     "tc_id": "TC_LUMP_BND_011_BELOW_MIN_EDGE_1049282382",
     "category": "boundary",
+    "browser": "edge",
     "tags": [
       "lumpsum"
     ],
@@ -1794,6 +1871,7 @@
   {
     "tc_id": "TC_LUMP_BND_011_HIGH_INVEST_1049282382",
     "category": "boundary",
+    "browser": "chromium",
     "tags": [
       "lumpsum"
     ],
