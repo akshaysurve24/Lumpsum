@@ -45,14 +45,13 @@ lumpsum_automation/
 │   ├── simulator_page.py                # BillDesk callback simulator POM
 │   └── success_page.py                  # Order confirmation and navigation POM
 ├── utils/
-│   ├── env_config.py                    # Loads config/.env strictly for scripts/
 │   ├── json_reader.py                   # Parses data/*.json into Pytest parameters
 │   ├── data_generator.py                # Dynamic Faker/random generator strictly for scripts/
 │   ├── logger.py                        # Step logger + /api network logger + history rotation
 │   ├── media_manager.py                 # Full-page screenshots (no screen recording)
 │   ├── trace_manager.py                 # Playwright trace .zip manager for all outcomes
 │   ├── allure_helper.py                 # Allure attachments & automatic HTML compiler
-│   └── script_runner.py                 # Visual slow-mo context manager for scripts/
+│   └── transaction_store.py             # Process-safe transaction reference persistence in data/
 ├── tests/
 │   ├── DDjason_jounrey.py               # JSON-driven parallel Lumpsum journey suite
 │   └── DDjason_auth.py                  # JSON-driven parallel authentication suite
